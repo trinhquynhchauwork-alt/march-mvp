@@ -18,8 +18,8 @@ export default function ActionPlanPage() {
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    const profileStored = localStorage.getItem("march_profile");
-    const shortlistStored = localStorage.getItem("march_shortlist");
+    const profileStored = sessionStorage.getItem("march_profile");
+    const shortlistStored = sessionStorage.getItem("march_shortlist");
 
     if (!profileStored || !shortlistStored) {
       router.replace("/profile");
@@ -72,7 +72,7 @@ export default function ActionPlanPage() {
       const items = parseChecklist(fullContent);
       setChecklistItems(items);
 
-      const saved = localStorage.getItem("march_checklist");
+      const saved = sessionStorage.getItem("march_checklist");
       if (saved) {
         const savedItems = JSON.parse(saved) as ActionPlanItem[];
         setChecklistItems((current) =>
@@ -130,7 +130,7 @@ export default function ActionPlanPage() {
       const updated = items.map((item) =>
         item.id === id ? { ...item, completed: !item.completed } : item
       );
-      localStorage.setItem("march_checklist", JSON.stringify(updated));
+      sessionStorage.setItem("march_checklist", JSON.stringify(updated));
       return updated;
     });
   };

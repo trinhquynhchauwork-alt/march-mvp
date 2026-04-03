@@ -43,7 +43,7 @@ export default function ProfilePage() {
   const [profile, setProfile] = useState<StudentProfile>(() => {
     if (typeof window === "undefined") return emptyProfile;
     try {
-      const saved = localStorage.getItem("march_profile");
+      const saved = sessionStorage.getItem("march_profile");
       return saved ? { ...emptyProfile, ...JSON.parse(saved) } : emptyProfile;
     } catch { return emptyProfile; }
   });
@@ -52,7 +52,7 @@ export default function ProfilePage() {
   const [cvOpen, setCvOpen] = useState(() => {
     if (typeof window === "undefined") return false;
     try {
-      const saved = localStorage.getItem("march_profile");
+      const saved = sessionStorage.getItem("march_profile");
       return saved ? !!JSON.parse(saved)?.cvText : false;
     } catch { return false; }
   });
@@ -62,7 +62,7 @@ export default function ProfilePage() {
   const [cvFileName, setCvFileName] = useState(() => {
     if (typeof window === "undefined") return "";
     try {
-      const saved = localStorage.getItem("march_profile");
+      const saved = sessionStorage.getItem("march_profile");
       const p = saved ? JSON.parse(saved) : null;
       return p?.cvText ? "CV đã lưu" : "";
     } catch { return ""; }
@@ -154,7 +154,7 @@ export default function ProfilePage() {
     setCvDetected(new Set());
     setCvAnalyzed(false);
     // Invalidate AI summary cache so it regenerates with new CV
-    localStorage.removeItem("march_reflection");
+    sessionStorage.removeItem("march_reflection");
     try {
       const fd = new FormData();
       fd.append("file", file);
@@ -185,9 +185,9 @@ export default function ProfilePage() {
     const finalProfile = customField.trim()
       ? { ...profile, fieldsOfInterest: profile.fieldsOfInterest.includes(customField.trim()) ? profile.fieldsOfInterest : [...profile.fieldsOfInterest, customField.trim()] }
       : profile;
-    localStorage.setItem("march_profile", JSON.stringify(finalProfile));
+    sessionStorage.setItem("march_profile", JSON.stringify(finalProfile));
     // Always regenerate AI summary with latest profile
-    localStorage.removeItem("march_reflection");
+    sessionStorage.removeItem("march_reflection");
     router.push("/reflection");
   };
 
@@ -232,7 +232,7 @@ export default function ProfilePage() {
           <a href="/"><MarchLogo size="md" /></a>
           <button
             onClick={() => {
-              localStorage.clear();
+              sessionStorage.clear();
               setProfile(emptyProfile);
               setCvFileName("");
               setCvDetected(new Set());
@@ -305,7 +305,7 @@ export default function ProfilePage() {
                       setCvDetected(new Set());
                       setCvAnalyzed(false);
                       setCvOpen(false);
-                      localStorage.removeItem("march_reflection");
+                      sessionStorage.removeItem("march_reflection");
                       if (fileRef.current) fileRef.current.value = "";
                     }}
                     className="text-xs text-slate-400 hover:text-red-400 transition-colors"

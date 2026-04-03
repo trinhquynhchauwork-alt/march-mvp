@@ -145,8 +145,8 @@ export default function ShortlistPage() {
   const stepTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
-    const ps = localStorage.getItem("march_profile");
-    const rs = localStorage.getItem("march_reflection");
+    const ps = sessionStorage.getItem("march_profile");
+    const rs = sessionStorage.getItem("march_reflection");
     if (!ps || !rs) { router.replace("/profile"); return; }
     const p = JSON.parse(ps) as StudentProfile;
     setProfile(p);
@@ -223,7 +223,7 @@ export default function ShortlistPage() {
 
   const handleActionPlan = () => {
     if (!selectedSchools.length) return;
-    localStorage.setItem("march_shortlist", JSON.stringify({ content, selectedSchools }));
+    sessionStorage.setItem("march_shortlist", JSON.stringify({ content, selectedSchools }));
     router.push("/action-plan");
   };
 

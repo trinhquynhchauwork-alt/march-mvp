@@ -17,13 +17,13 @@ export default function ReflectionPage() {
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    const stored = localStorage.getItem("march_profile");
+    const stored = sessionStorage.getItem("march_profile");
     if (!stored) { router.replace("/profile"); return; }
     const p = JSON.parse(stored) as StudentProfile;
     setProfile(p);
 
     // Restore cached result if available and version matches — don't re-generate
-    const cached = localStorage.getItem("march_reflection");
+    const cached = sessionStorage.getItem("march_reflection");
     if (cached) {
       try {
         const { content: cachedContent, version } = JSON.parse(cached);
@@ -72,7 +72,7 @@ export default function ReflectionPage() {
       }
       setDone(true);
       // Cache so back-navigation restores instead of re-generating
-      localStorage.setItem("march_reflection", JSON.stringify({ content: fullContent, chosenRegion: null, version: CACHE_VERSION }));
+      sessionStorage.setItem("march_reflection", JSON.stringify({ content: fullContent, chosenRegion: null, version: CACHE_VERSION }));
     } catch (err) {
       if ((err as Error).name !== "AbortError") {
         setContent((c) => c + "\n\n❌ Lỗi kết nối. Vui lòng thử lại.");
@@ -88,7 +88,7 @@ export default function ReflectionPage() {
   };
 
   const handleRegenerate = (p: StudentProfile) => {
-    localStorage.removeItem("march_reflection");
+    sessionStorage.removeItem("march_reflection");
     startReflection(p);
   };
 

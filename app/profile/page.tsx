@@ -230,7 +230,20 @@ export default function ProfilePage() {
       <div className="border-b border-pink-100 px-6 py-4 sticky top-0 bg-white/90 backdrop-blur z-20">
         <div className="max-w-2xl mx-auto flex items-center justify-between">
           <a href="/"><MarchLogo size="md" /></a>
-          <span className="text-xs text-slate-400">Phân tích profile du học</span>
+          <button
+            onClick={() => {
+              localStorage.clear();
+              setProfile(emptyProfile);
+              setCvFileName("");
+              setCvDetected(new Set());
+              setCvAnalyzed(false);
+              setCvOpen(false);
+              setCustomField("");
+            }}
+            className="text-xs text-slate-400 hover:text-red-400 transition-colors"
+          >
+            ↺ Bắt đầu lại
+          </button>
         </div>
       </div>
 

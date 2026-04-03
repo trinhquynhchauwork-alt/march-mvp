@@ -245,7 +245,7 @@ export default function ShortlistPage() {
             <button onClick={() => router.push("/reflection")}
               className="text-xs text-slate-400 hover:text-slate-700 transition-colors">← AI Summary</button>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="hidden sm:flex items-center gap-2">
             <span className="text-xs bg-blue-50 border border-blue-100 rounded-full px-3 py-1 text-blue-500">🇩🇪 Đức</span>
             <span className="text-xs bg-pink-50 border border-pink-100 rounded-full px-3 py-1 text-pink-400">🇭🇺 Hungary</span>
           </div>
@@ -291,7 +291,7 @@ export default function ShortlistPage() {
 
           {/* Results */}
           {(displayContent || (!done && content)) && (
-            <div className="animate-fade-in bg-white border border-pink-100 rounded-2xl p-6 shadow-sm">
+            <div className="animate-fade-in bg-white border border-pink-100 rounded-2xl p-4 md:p-6 shadow-sm overflow-x-auto">
               <StreamingMarkdown content={displayContent || content} loading={loading && content !== ""} />
             </div>
           )}

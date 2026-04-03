@@ -107,6 +107,16 @@ body {
 .sticky-col { position: sticky; left: 0; background-color: #FFFFFF; z-index: 1; }
 .sticky-col-header { position: sticky; left: 0; background-color: #FDF2F8; z-index: 2; }
 
+/* ── Mobile: tables scroll horizontally ── */
+.prose table { min-width: 600px; }
+.prose { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* ── Mobile: prevent text overflow ── */
+@media (max-width: 640px) {
+  .prose table td, .prose table th { padding: 0.5rem 0.75rem; font-size: 0.8rem; }
+  .prose table td a { word-break: break-all; }
+}
+
 /* ── Animations ── */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(12px); }

@@ -12,14 +12,14 @@ const DE_DATA = [
   ["Ludwig Maximilian University of Munich",      DE_FREE("~€150"), "QS #59 (2025) — top 10 Europe for research",              "https://www.lmu.de/en/study/all-degrees-and-programs/international-degree-programs/#st_link_list__master"],
   ["University of Mannheim",                      "EU: miễn phí · non-EU: €1,500/kỳ = €3,000/năm", "#1 Germany Business & Economics (CHE)", "https://www.uni-mannheim.de/en/academics/before-your-studies/programs/"],
   ["Friedrich-Alexander University Erlangen-Nürnberg", DE_FREE("~€150"), "QS #301-350 — largest univ. Bavaria",              "https://www.fau.eu/studying/degree-programs/all-degree-programs/"],
-  ["Goethe University Frankfurt",                 DE_FREE("~€300"), "QS #301-350 — Finance hub, EU financial capital",         "https://www.uni-frankfurt.de/en/studium/studiengaenge?page=1"],
+  ["Goethe University Frankfurt",                 DE_FREE("~€300"), "QS #301-350 — Finance hub, EU financial capital",         "https://www.uni-frankfurt.de/en/studium/studiengaenge"],
   ["Frankfurt School of Finance & Management",    DE_PRIV("€15,000–30,000"), "Triple-accredited AACSB/EQUIS/AMBA; FT Top 35 Europe", "https://www.frankfurt-school.de/en/home/programmes"],
   ["ESMT Berlin",                                 DE_PRIV("€20,000–35,000"), "FT European Business School Top 20",             "https://esmt.berlin/degrees"],
   ["WHU - Otto Beisheim School of Management",    DE_PRIV("€15,000–25,000"), "#1 private business school Germany (FT)",        "https://www.whu.edu/en/programs/"],
-  ["Humboldt University Berlin",                  DE_FREE("~€300"), "QS #601-650 — 29 Nobel Prize alumni",                    "https://www.hu-berlin.de/en/studies/counselling/course-catalogue/master"],
+  ["Humboldt University Berlin",                  DE_FREE("~€300"), "QS #601-650 — 29 Nobel Prize alumni",                    "https://www.hu-berlin.de/en/studies/counselling/course-catalogue"],
   ["Freie Universität Berlin",                    DE_FREE("~€300"), "QS #98 (2025) — German Excellence Initiative",           "https://www.fu-berlin.de/en/studium/studienangebot/master/index.html"],
-  ["RWTH Aachen University",                      DE_FREE("~€280"), "QS #106 (2025) — #1 Engineering univ. Germany",          "https://www.rwth-aachen.de/cms/root/studium/vor-dem-studium/studiengaenge/~bkpq/alle-studiengaenge/"],
-  ["University of Cologne",                       DE_FREE("~€280"), "QS #301-350 — largest German univ. by enrollment",       "https://portal.uni-koeln.de/studium/studienangebot/master"],
+  ["RWTH Aachen University",                      DE_FREE("~€280"), "QS #106 (2025) — #1 Engineering univ. Germany",          "https://www.rwth-aachen.de/go/id/bkpq"],
+  ["University of Cologne",                       DE_FREE("~€280"), "QS #301-350 — largest German univ. by enrollment",       "https://www.uni-koeln.de/studium/studienangebot"],
 ];
 
 const HU_DATA = [
@@ -28,7 +28,7 @@ const HU_DATA = [
   ["Central European University (CEU)",                       HU("~€8,000–15,000"), "QS #501-550 — dual US/EU accreditation; #1 Social Sciences HU", "https://www.ceu.edu/academics/departments"],
   ["Budapest University of Technology and Economics (BME)",   HU("~€2,000–5,000"), "QS #801-1000 — top technical univ. Hungary; est. 1782",          "https://www.bme.hu/?language=en"],
   ["University of Pécs",                                      HU("~€2,000–4,000"),  "Founded 1367 — oldest univ. in Hungary",                        "https://international.pte.hu/programmes"],
-  ["University of Debrecen",                                  HU("~€2,000–4,000"),  "QS #1001-1200 — largest univ. Eastern Hungary",                 "https://www.edu.unideb.hu/programmes"],
+  ["University of Debrecen",                                  HU("~€2,000–4,000"),  "QS #1001-1200 — largest univ. Eastern Hungary",                 "https://international.unideb.hu"],
   ["Eötvös Loránd University (ELTE)",                        HU("~€2,000–5,000"),  "QS #801-1000 — largest research univ. Hungary; strong STEM",    "https://www.elte.hu/en/programmes"],
 ];
 

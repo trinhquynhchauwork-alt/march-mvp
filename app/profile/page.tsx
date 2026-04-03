@@ -319,6 +319,19 @@ export default function ProfilePage() {
             <input ref={fileRef} type="file" accept=".pdf,.txt" className="hidden" onChange={handleFileRead} />
           </div>
 
+          {/* ── Banner hướng dẫn sau khi upload CV ── */}
+          {cvAnalyzed && (
+            <div className="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3.5">
+              <span className="text-lg mt-0.5">📋</span>
+              <div>
+                <p className="text-sm font-semibold text-amber-800">Kiểm tra lại thông tin bên dưới</p>
+                <p className="text-xs text-amber-700 mt-0.5 leading-relaxed">
+                  March đã tự điền những gì đọc được từ CV. Hãy <strong>xem lại từng mục</strong>, sửa nếu sai, và <strong>điền thêm những trường còn trống</strong> — đặc biệt là Budget và Ngành quan tâm — trước khi bấm Phân tích.
+                </p>
+              </div>
+            </div>
+          )}
+
           {/* ── 1. Học vấn ── */}
           <div className={sec}>
             {academicCollapsed ? (

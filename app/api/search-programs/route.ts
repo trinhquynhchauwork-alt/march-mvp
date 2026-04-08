@@ -1,6 +1,6 @@
 import Groq from "groq-sdk";
 import { MARCH_SYSTEM_PROMPT } from "@/lib/system-prompt";
-import { StudentProfile, LEVEL_LABELS, DEGREE_LABELS } from "@/lib/types";
+import { StudentProfile, LEVEL_LABELS, DEGREE_LABELS, PRIORITY_OPTIONS } from "@/lib/types";
 
 const DE_FREE = (fee: string) => `Miễn học phí (EU+non-EU) · admin ${fee}/kỳ`;
 const DE_PRIV = (range: string) => `Học phí ${range}/năm (trường tư)`;
@@ -44,20 +44,43 @@ function budgetToEur(vnd: string): string {
   return `~€${eur.toLocaleString("de-DE")}/năm`;
 }
 
+function priorityInstructions(profile: StudentProfile): string {
+  if (!profile.priorities?.length) return "";
+  const p = profile.priorities;
+  const lines: string[] = [];
+
+  if (p.includes("low-cost"))
+    lines.push("• Chi phí thấp: ưu tiên trường công lập miễn học phí (DE_FREE). Hạn chế trường tư (DE_PRIV / CEU). Xếp trường rẻ hơn lên đầu.");
+  if (p.includes("scholarship"))
+    lines.push("• Học bổng cao: ưu tiên trường dễ xin DAAD (Đức) hoặc Stipendium Hungaricum (Hungary). Ưu tiên trường có QS ranking tốt và ngành phổ biến.");
+  if (p.includes("reputation"))
+    lines.push("• Danh tiếng: ưu tiên trường có QS ranking cao nhất trước. TUM (#37), LMU (#59), RWTH (#106), FU Berlin (#98), CEU (#501) lên đầu danh sách.");
+  if (p.includes("employment"))
+    lines.push("• Việc làm: ưu tiên trường ở trung tâm kinh tế (Frankfurt, Munich, Berlin, Budapest). Ưu tiên ngành có tỷ lệ việc làm cao: Business, Finance, Engineering, CS.");
+  if (p.includes("big-city"))
+    lines.push("• Thành phố lớn: ưu tiên trường ở Berlin (ESMT, Humboldt, FU), Munich (TUM, LMU), Frankfurt (Goethe, Frankfurt School), Budapest (Corvinus, CEU, BME, BUEB/BGE).");
+
+  return lines.length ? `\nƯU TIÊN CỦA USER:\n${lines.join("\n")}` : "";
+}
+
 function profileBlock(profile: StudentProfile): string {
   const fieldsList = profile.fieldsOfInterest.length > 0 ? profile.fieldsOfInterest : ["chưa xác định"];
   const cv = profile.cvText?.slice(0, 120) || "";
-  return `PROFILE: ${LEVEL_LABELS[profile.currentLevel]} → ${DEGREE_LABELS[profile.targetDegree]} | GPA ${profile.gpa || "?"}/${profile.gpaScale} | ${profile.englishProficiency.toUpperCase()} ${profile.englishScore || "(chưa thi)"} | Budget ${budgetToEur(profile.annualBudget || "")} | Ngành: ${fieldsList.join(", ")}${cv ? ` | CV: ${cv}` : ""}`;
+  const priorityLabels = profile.priorities
+    ?.map(v => PRIORITY_OPTIONS.find(p => p.value === v)?.label)
+    .filter(Boolean).join(", ") || "";
+  return `PROFILE: ${LEVEL_LABELS[profile.currentLevel]} → ${DEGREE_LABELS[profile.targetDegree]} | GPA ${profile.gpa || "?"}/${profile.gpaScale} | ${profile.englishProficiency.toUpperCase()} ${profile.englishScore || "(chưa thi)"} | Budget ${budgetToEur(profile.annualBudget || "")} | Ngành: ${fieldsList.join(", ")}${priorityLabels ? ` | Ưu tiên: ${priorityLabels}` : ""}${cv ? ` | CV: ${cv}` : ""}`;
 }
 
 function buildDePrompt(profile: StudentProfile): string {
   const fieldsList = profile.fieldsOfInterest.length > 0 ? profile.fieldsOfInterest : ["chưa xác định"];
-  return `${profileBlock(profile)}
+  return `${profileBlock(profile)}${priorityInstructions(profile)}
 
 DỮ LIỆU TRƯỜNG ĐỨC (copy học phí/ranking/link CHÍNH XÁC từ đây):
 ${renderSchoolTable(DE_DATA)}
 
 NHIỆM VỤ: Liệt kê 8–10 chương trình tại các trường Đức trên phù hợp ngành "${fieldsList.join(", ")}".
+Áp dụng ưu tiên của user để chọn và SẮP XẾP thứ tự trường (trường phù hợp ưu tiên nhất → đầu bảng).
 Chỉ liệt kê chương trình bạn CHẮC CHẮN tồn tại.
 
 OUTPUT: Chỉ một bảng markdown, không có text nào khác trước hoặc sau bảng.
@@ -68,12 +91,13 @@ OUTPUT: Chỉ một bảng markdown, không có text nào khác trước hoặc 
 
 function buildHuPrompt(profile: StudentProfile): string {
   const fieldsList = profile.fieldsOfInterest.length > 0 ? profile.fieldsOfInterest : ["chưa xác định"];
-  return `${profileBlock(profile)}
+  return `${profileBlock(profile)}${priorityInstructions(profile)}
 
 DỮ LIỆU TRƯỜNG HUNGARY (copy học phí/ranking/link CHÍNH XÁC từ đây):
 ${renderSchoolTable(HU_DATA)}
 
 NHIỆM VỤ: Liệt kê 8–10 chương trình tại các trường Hungary trên phù hợp ngành "${fieldsList.join(", ")}".
+Áp dụng ưu tiên của user để chọn và SẮP XẾP thứ tự trường (trường phù hợp ưu tiên nhất → đầu bảng).
 Chỉ liệt kê chương trình bạn CHẮC CHẮN tồn tại.
 
 OUTPUT: Chỉ một bảng markdown, không có text nào khác trước hoặc sau bảng.

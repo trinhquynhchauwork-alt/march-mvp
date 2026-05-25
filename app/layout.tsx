@@ -23,12 +23,14 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-[#FFF8FC] text-slate-900 antialiased">
-        {children}
+      <body className="min-h-screen bg-slate-200 text-slate-900 antialiased flex justify-center items-start">
+        <div className="w-full max-w-[430px] min-h-screen bg-[#FFF8FC] relative overflow-x-hidden shadow-2xl">
+          {children}
+        </div>
       </body>
     </html>
   );

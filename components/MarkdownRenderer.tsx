@@ -11,7 +11,7 @@ interface Props {
 
 export default function MarkdownRenderer({ content, loading }: Props) {
   return (
-    <div className="prose max-w-none">
+    <div className="text-sm text-slate-800 leading-relaxed">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
@@ -22,40 +22,40 @@ export default function MarkdownRenderer({ content, loading }: Props) {
             </a>
           ),
           table: ({ children }) => (
-            <div className="table-scroll my-4 rounded-xl border border-pink-100 overflow-hidden">
-              <table className="min-w-full">{children}</table>
+            <div className="overflow-x-auto -mx-1 my-3 rounded-xl border border-pink-100">
+              <table className="w-full text-xs">{children}</table>
             </div>
           ),
           thead: ({ children }) => (
-            <thead className="bg-pink-50 border-b-2 border-pink-400">{children}</thead>
+            <thead className="bg-pink-50 border-b border-pink-200">{children}</thead>
           ),
           th: ({ children }) => (
-            <th className="px-4 py-3 text-left text-xs font-semibold text-pink-500 uppercase tracking-wider whitespace-nowrap">
+            <th className="px-2.5 py-2 text-left text-[11px] font-semibold text-pink-500 uppercase tracking-wide whitespace-nowrap">
               {children}
             </th>
           ),
           td: ({ children }) => (
-            <td className="px-4 py-3 text-sm text-slate-800 border-b border-pink-50 align-top">
+            <td className="px-2.5 py-2 text-xs text-slate-700 border-b border-pink-50 align-top leading-snug">
               {children}
             </td>
           ),
           tr: ({ children }) => (
-            <tr className="hover:bg-pink-50/60 transition-colors">{children}</tr>
+            <tr className="hover:bg-pink-50/40 transition-colors">{children}</tr>
           ),
           h2: ({ children }) => (
-            <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">{children}</h2>
+            <h2 className="text-sm font-bold text-slate-900 mt-5 mb-2">{children}</h2>
           ),
           h3: ({ children }) => (
-            <h3 className="text-lg font-semibold text-slate-900 mt-6 mb-3">{children}</h3>
+            <h3 className="text-xs font-semibold text-slate-800 mt-4 mb-1.5">{children}</h3>
           ),
           p: ({ children }) => (
-            <p className="text-slate-800 leading-relaxed mb-4">{children}</p>
+            <p className="text-xs text-slate-700 leading-relaxed mb-2">{children}</p>
           ),
           ul: ({ children }) => (
-            <ul className="text-slate-800 space-y-1 list-disc list-inside mb-4">{children}</ul>
+            <ul className="text-xs text-slate-700 space-y-1 list-disc list-inside mb-3">{children}</ul>
           ),
           ol: ({ children }) => (
-            <ol className="text-slate-800 space-y-1 list-decimal list-inside mb-4">{children}</ol>
+            <ol className="text-xs text-slate-700 space-y-1 list-decimal list-inside mb-3">{children}</ol>
           ),
           li: ({ children }) => {
             const normalizedChildren = Array.isArray(children)
@@ -71,12 +71,12 @@ export default function MarkdownRenderer({ content, loading }: Props) {
             <strong className="text-slate-900 font-semibold">{children}</strong>
           ),
           blockquote: ({ children }) => (
-            <blockquote className="border-l-4 border-pink-300 pl-4 text-slate-500 italic my-4">
+            <blockquote className="border-l-3 border-pink-300 pl-3 text-slate-500 italic my-3 text-xs">
               {children}
             </blockquote>
           ),
           code: ({ children }) => (
-            <code className="bg-pink-50 text-pink-600 px-1.5 py-0.5 rounded text-sm">
+            <code className="bg-pink-50 text-pink-600 px-1 py-0.5 rounded text-[11px]">
               {children}
             </code>
           ),

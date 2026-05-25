@@ -29,10 +29,6 @@ function buildPrompt(profile: StudentProfile, selectedSchools: string[]): string
 
   // Detect MBA in selected schools
   const hasMBA = selectedSchools.some(s => s.toLowerCase().includes("mba"));
-  // Detect Hungary schools for SH scholarship deadline
-  const hasHungary = selectedSchools.some(s =>
-    ["corvinus", "bme", "elte", "pécs", "debrecen", "ceu", "bueb", "bge"].some(k => s.toLowerCase().includes(k))
-  );
   const hasGermany = selectedSchools.some(s =>
     ["tum", "lmu", "mannheim", "goethe", "esmt", "whu", "frankfurt", "berlin", "rwth", "cologne", "fau"].some(k => s.toLowerCase().includes(k))
   );
@@ -67,7 +63,7 @@ Dựa trên ${selectedSchools.length} trường đã chọn, sắp xếp theo th
 | Thứ tự | Trường & Ngành | Lý do ưu tiên | Deadline ước tính |
 |--------|---------------|---------------|------------------|
 
-Ghi chú: trường nào có deadline sớm hơn → ưu tiên cao hơn. DAAD/Stipendium Hungaricum có deadline riêng (thường tháng 1–2), cần apply song song.
+Ghi chú: trường nào có deadline sớm hơn → ưu tiên cao hơn. DAAD có deadline riêng (thường tháng 11–tháng 1), cần apply song song.
 
 ## ⚠️ Phân tích Gap & Cảnh báo
 
@@ -87,8 +83,7 @@ Tạo bảng timeline theo tháng, tính ngược từ nhập học. Cụ thể 
 Yêu cầu:
 - Tháng cụ thể (VD: "Tháng 4–5/${today.getFullYear()}")
 - Ôn & thi ${profile.englishProficiency === "none" ? "IELTS/TOEFL" : profile.englishProficiency.toUpperCase()} với mục tiêu = minimum requirement của trường khó nhất trong danh sách
-${hasHungary ? "- Thêm mốc: Nộp hồ sơ Stipendium Hungaricum qua Bộ GD&ĐT VN (deadline thường tháng 1–2)" : ""}
-${hasGermany ? "- Thêm mốc: DAAD scholarship application nếu phù hợp" : ""}
+${hasGermany ? "- Thêm mốc: DAAD scholarship application nếu phù hợp (deadline thường tháng 11–tháng 1)" : ""}
 ${hasMismatch ? "- Thêm mốc: Hoàn thành khóa học kỹ năng bổ sung" : ""}
 - Ghi rõ trường nào apply tháng nào (khác nhau cho từng trường)
 
@@ -106,7 +101,6 @@ ${hasMismatch ? "- Thêm mốc: Hoàn thành khóa học kỹ năng bổ sung" :
 ${selectedSchools.map((s, i) => `- [ ] ${s} — verify deadline trên website`).join("\n")}
 
 ### Học bổng
-${hasHungary ? "- [ ] Stipendium Hungaricum — apply song song qua Bộ GD&ĐT VN + portal SH (deadline tháng 1–2)" : ""}
 ${hasGermany ? "- [ ] DAAD — kiểm tra đợt apply phù hợp trên daad.de" : ""}
 
 ## 💡 3 Việc cần làm NGAY
@@ -132,7 +126,7 @@ export async function POST(request: Request) {
         const modelChain = [
           { model: "llama-3.3-70b-versatile", max_tokens: 3000 },
           { model: "llama-3.1-8b-instant",    max_tokens: 3000 },
-          { model: "gemma2-9b-it",            max_tokens: 3000 },
+          { model: "mixtral-8x7b-32768",            max_tokens: 3000 },
         ];
         let completion = null;
         for (const { model, max_tokens } of modelChain) {

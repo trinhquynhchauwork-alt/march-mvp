@@ -8,19 +8,19 @@ const REGION_LABELS: Record<string, string> = {
   asia:   "Châu Á",
 };
 
-const ALL_COUNTRY_NAMES = "Đức, Hungary, Pháp, Hà Lan, Singapore, Nhật Bản, Hàn Quốc, Trung Quốc, Đài Loan, Hồng Kông";
+const ALL_COUNTRY_NAMES = "Đức, Pháp, Hà Lan, Singapore, Nhật Bản, Hàn Quốc, Trung Quốc, Đài Loan, Hồng Kông";
 
 const TABLE_HEADER = `| University | Ngành học | Country | Học phí + sinh hoạt/năm (USD) | Application time | Link |
 |------------|-----------|---------|-------------------------------|------------------|------|`;
 
 const TABLE_RULES = `
 Quy tắc từng cột:
-- **University**: tên trường bằng tiếng Anh, đầy đủ (VD: "London School of Economics", "Corvinus University of Budapest")
+- **University**: tên trường bằng tiếng Anh, đầy đủ (VD: "London School of Economics", "Technical University of Munich")
 - **Ngành học**: tên chương trình CHÍNH XÁC như trường công bố, bằng tiếng Anh (VD: "MSc Marketing", "MSc in Artificial Intelligence in Business"). CHỈ ghi chương trình bạn chắc chắn tồn tại tại trường đó — nếu không chắc, bỏ trường đó và chọn trường khác thay thế. KHÔNG bịa tên.
 - **Country**: tên tiếng Việt: ${ALL_COUNTRY_NAMES}
 - **Học phí + sinh hoạt/năm**: Format: "HT: $X–Y / SH: $X–Y / Tổng: ~$X–Y (ước tính)". KHÔNG bịa số chính xác — ghi range.
 - **Application time**: Ghi đúng cửa sổ nộp hồ sơ thực tế của trường đó (VD: "Nov 2025 – Feb 2026", "rolling", "Jan – Mar 2026"). Khác nhau theo từng trường — KHÔNG copy-paste cùng một ngày cho tất cả. Nếu không biết → "(check website)"
-- **Link**: Format bắt buộc: \`[Website](URL)\` — VD: \`[Website](https://www.uni-corvinus.hu/postgraduate)\`. URL là trang graduate/programmes của trường. Domain-level hoặc trang chính — KHÔNG sub-page dễ 404.
+- **Link**: Format bắt buộc: \`[Website](URL)\` — VD: \`[Website](https://www.tum.de/en/studies/degree-programs)\`. URL là trang graduate/programmes của trường. Domain-level hoặc trang chính — KHÔNG sub-page dễ 404.
 
 Sau bảng, thêm phần:
 

@@ -54,7 +54,6 @@ ${hasMismatch ? "\n[LƯU Ý: Background business/thương mại nhưng muốn ap
 
 **🎓 Khả năng học bổng**
 - DAAD (Đức): [Cao / Trung bình / Thấp] — [lý do 1 câu]
-- Stipendium Hungaricum (Hungary): [Cao / Trung bình / Thấp] — [lý do 1 câu]
 
 Chỉ viết đúng 7 dòng bullet theo cấu trúc trên. Không giải thích thêm. Không viết lời mở đầu hay kết luận.`;
 }
@@ -81,7 +80,7 @@ export async function POST(request: Request) {
         const modelChain = [
           { model: "llama-3.3-70b-versatile", max_tokens: 700 },
           { model: "llama-3.1-8b-instant",    max_tokens: 700 },
-          { model: "gemma2-9b-it",            max_tokens: 700 },
+          { model: "mixtral-8x7b-32768",            max_tokens: 700 },
         ];
         let completion = null;
         for (const { model, max_tokens } of modelChain) {

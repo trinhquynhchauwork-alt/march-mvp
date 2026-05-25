@@ -120,6 +120,9 @@ export default function ProfilePage() {
         }
       }
 
+      // Normalize gpaScale: AI sometimes returns "4" instead of "4.0"
+      if (updates.gpaScale === "4" as string) updates.gpaScale = "4.0";
+
       if (updates.gpa && updates.gpaScale) {
         const gpaNum = parseFloat(updates.gpa as string);
         const scale = updates.gpaScale as string;
@@ -188,6 +191,7 @@ export default function ProfilePage() {
     sessionStorage.setItem("march_profile", JSON.stringify(finalProfile));
     // Always regenerate AI summary with latest profile
     sessionStorage.removeItem("march_reflection");
+    sessionStorage.removeItem("march_analysis"); // force fresh analysis on every submit
     router.push("/reflection");
   };
 
@@ -201,18 +205,21 @@ export default function ProfilePage() {
         : "border-pink-100 bg-white text-slate-600 hover:border-pink-200 hover:text-slate-900"
     }`;
   const inp = "w-full bg-white border border-pink-100 rounded-xl px-4 py-2.5 text-slate-800 placeholder-slate-300 focus:outline-none focus:border-pink-300 focus:ring-1 focus:ring-pink-100 transition-all text-sm";
-  const lbl = "block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3";
-  const sec = "pb-7 border-b border-pink-50 space-y-4";
+  const lbl = "block text-sm font-bold text-slate-700 mb-4";
+  const sec = "bg-white/90 backdrop-blur-sm border border-pink-100 rounded-2xl p-5 md:p-6 shadow-sm space-y-4 lift-card";
 
   const CollapsedCard = ({ sectionKey, title, summary }: { sectionKey: string; title: string; summary: string }) => (
-    <div className="flex items-center justify-between px-4 py-3 bg-pink-50 border border-pink-200 rounded-xl">
-      <div>
-        <span className="text-xs text-pink-500 font-semibold">✓ {title} · từ CV</span>
-        <p className="text-sm text-slate-700 mt-0.5">{summary}</p>
+    <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center gap-2 min-w-0">
+        <span className="flex-shrink-0 w-5 h-5 rounded-full bg-pink-500 text-white flex items-center justify-center text-[10px] font-bold">✓</span>
+        <div className="min-w-0">
+          <span className="text-xs text-pink-500 font-semibold">{title} · từ CV</span>
+          <p className="text-sm text-slate-700 truncate mt-0.5">{summary}</p>
+        </div>
       </div>
       <button
         onClick={() => toggleSection(sectionKey)}
-        className="text-xs text-slate-400 hover:text-slate-700 ml-4 shrink-0 transition-colors"
+        className="flex-shrink-0 text-xs text-slate-400 hover:text-pink-500 border border-pink-100 rounded-lg px-2.5 py-1 transition-colors"
       >
         Sửa
       </button>
@@ -225,9 +232,16 @@ export default function ProfilePage() {
   const activitiesCollapsed = isCollapsed(["extracurriculars"]);
 
   return (
-    <div className="min-h-screen bg-[#FFF8FC] flex flex-col">
+    <div className="min-h-screen bg-[#FFF8FC] flex flex-col overflow-hidden">
+      {/* Background orbs */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div className="orb orb-pink w-96 h-96 top-[-80px] right-[-60px] opacity-60" />
+        <div className="orb orb-blue w-72 h-72 bottom-[10%] left-[-40px] opacity-50" style={{animationDelay:'-4s'}} />
+        <div className="orb orb-lilac w-64 h-64 top-[40%] right-[10%] opacity-40" style={{animationDelay:'-2s'}} />
+      </div>
+
       {/* Header */}
-      <div className="border-b border-pink-100 px-6 py-4 sticky top-0 bg-white/90 backdrop-blur z-20">
+      <div className="border-b border-pink-100 px-6 py-4 sticky top-0 bg-white/90 backdrop-blur z-20 shadow-sm">
         <div className="max-w-2xl mx-auto flex items-center justify-between">
           <a href="/"><MarchLogo size="md" /></a>
           <button
@@ -247,11 +261,22 @@ export default function ProfilePage() {
         </div>
       </div>
 
-      <div className="flex-1 px-4 md:px-6 py-8">
-        <div className="max-w-2xl mx-auto space-y-7">
+      <div className="flex-1 px-4 md:px-6 py-8 relative z-10">
+        <div className="max-w-2xl mx-auto space-y-4">
+
+          {/* ── Page intro ── */}
+          <div className="pb-2">
+            <div className="flex items-center gap-3 mb-1">
+              <span className="step-badge">1</span>
+              <h1 className="text-xl font-bold text-slate-900">Hồ sơ du học</h1>
+            </div>
+            <p className="text-sm text-slate-400 ml-11">
+              Kể cho March nghe về bạn — March sẽ phân tích và tìm trường phù hợp nhất
+            </p>
+          </div>
 
           {/* ── CV Upload ── */}
-          <div className="pb-7 border-b border-pink-50">
+          <div className="animate-fade-in stagger-1 bg-white/90 backdrop-blur-sm border border-pink-100 rounded-2xl p-5 md:p-6 shadow-sm lift-card">
             <button onClick={() => setCvOpen((o) => !o)} className="w-full flex items-center justify-between group">
               <div className="flex items-center gap-2">
                 <span className="text-base">📄</span>
@@ -333,7 +358,7 @@ export default function ProfilePage() {
           )}
 
           {/* ── 1. Học vấn ── */}
-          <div className={sec}>
+          <div className={`${sec} animate-fade-in stagger-2`}>
             {academicCollapsed ? (
               <CollapsedCard
                 sectionKey="currentLevel"
@@ -342,7 +367,7 @@ export default function ProfilePage() {
               />
             ) : (
               <>
-                <p className={lbl}>Học vấn</p>
+                <p className={lbl}>🎓 Học vấn</p>
                 <div>
                   <p className="text-xs text-slate-500 mb-2">Cấp học hiện tại</p>
                   <div className="grid grid-cols-2 gap-2">
@@ -395,7 +420,7 @@ export default function ProfilePage() {
           </div>
 
           {/* ── 2. Tiếng Anh ── */}
-          <div className={sec}>
+          <div className={`${sec} animate-fade-in stagger-3`}>
             {englishCollapsed ? (
               <CollapsedCard
                 sectionKey="englishProficiency"
@@ -404,7 +429,7 @@ export default function ProfilePage() {
               />
             ) : (
               <>
-                <p className={lbl}>Tiếng Anh</p>
+                <p className={lbl}>🌐 Tiếng Anh</p>
                 <div className="grid grid-cols-3 gap-2">
                   {(["ielts", "toefl", "none"] as const).map((v) => (
                     <button key={v} onClick={() => update("englishProficiency", v)} className={chip(profile.englishProficiency === v)}>
@@ -445,8 +470,8 @@ export default function ProfilePage() {
           </div>
 
           {/* ── 3. Tài chính & ưu tiên ── */}
-          <div className={sec}>
-            <p className={lbl}>Tài chính & ưu tiên</p>
+          <div className={`${sec} animate-fade-in stagger-4`}>
+            <p className={lbl}>💰 Tài chính & ưu tiên</p>
 
             <div>
               <label className="text-xs text-slate-500 mb-2 block">
@@ -470,7 +495,7 @@ export default function ProfilePage() {
                 return (
                   <p className="text-xs text-slate-400 mt-1.5">
                     {vnd.toLocaleString("vi-VN")} VND/năm ≈ <strong className="text-slate-600">€{eur.toLocaleString("de-DE")}/năm</strong>
-                    {eur < 3000 && " · Nên nhắm học bổng toàn phần (DAAD / Stipendium Hungaricum)"}
+                    {eur < 3000 && " · Nên nhắm học bổng toàn phần (DAAD)"}
                     {eur >= 3000 && eur < 12000 && " · Phù hợp trường công lập Đức (miễn học phí)"}
                     {eur >= 12000 && " · Đủ cho trường tư tại Đức (Frankfurt School, ESMT)"}
                   </p>
@@ -566,7 +591,7 @@ export default function ProfilePage() {
           </div>
 
           {/* ── 4. Hoạt động ── */}
-          <div className="space-y-3 pb-7 border-b border-pink-50">
+          <div className={`${sec} animate-fade-in stagger-5`}>
             {activitiesCollapsed ? (
               <CollapsedCard
                 sectionKey="extracurriculars"
@@ -575,7 +600,7 @@ export default function ProfilePage() {
               />
             ) : (
               <>
-                <p className={lbl}>Hoạt động & thành tích <span className="text-slate-300 normal-case font-normal">(tùy chọn)</span></p>
+                <p className={lbl}>🏆 Hoạt động & thành tích <span className="text-slate-400 normal-case font-normal text-xs">(tùy chọn)</span></p>
                 <textarea rows={5} placeholder={`Ví dụ:\n- Captain đội robotics, top 3 toàn quốc\n- Tình nguyện viên dạy học 2 năm\n- Freelance developer, 5 dự án thực tế\n- Giải nhì học sinh giỏi Toán tỉnh\n- Thực tập tại công ty ABC (6 tháng)`}
                   value={profile.extracurriculars} onChange={(e) => update("extracurriculars", e.target.value)}
                   className={inp + " resize-none"} />
@@ -584,16 +609,20 @@ export default function ProfilePage() {
           </div>
 
           {/* Submit */}
-          <div className="pt-2 pb-12">
+          <div className="pb-12 space-y-3">
             <button onClick={handleSubmit} disabled={!canSubmit()}
               className={`w-full py-4 rounded-2xl font-black text-base transition-all ${
                 canSubmit() ? "btn-amber" : "bg-pink-50 text-slate-300 cursor-not-allowed"
               }`}>
-              Phân tích ngay →
+              {canSubmit() ? "Phân tích profile →" : "Phân tích ngay →"}
             </button>
-            {!canSubmit() && (
-              <p className="text-center text-xs text-slate-400 mt-2">
-                Cần điền GPA, budget và chọn ít nhất 1 ngành — hoặc upload CV và điền budget
+            {!canSubmit() ? (
+              <p className="text-center text-xs text-slate-400">
+                Cần điền: GPA + budget + ít nhất 1 ngành — hoặc upload CV + điền budget
+              </p>
+            ) : (
+              <p className="text-center text-xs text-slate-400">
+                March sẽ phân tích hồ sơ và tìm chương trình phù hợp nhất
               </p>
             )}
           </div>

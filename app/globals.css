@@ -1,5 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
+
+/* ── Evaluation page utilities ── */
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.tnum { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+.label-eyebrow { letter-spacing: .12em; text-transform: uppercase; font-size: 10.5px; font-weight: 600; }
+
+@keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.anim-bar { transform-origin: left; animation: barGrow .9s cubic-bezier(.2,.8,.2,1) both; }
+
+/* Accordion expand */
+.expand { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.2,.8,.2,1); }
+.expand.open { grid-template-rows: 1fr; }
+.expand > div { overflow: hidden; }
 
 /* ── Base ── */
 body {
@@ -90,11 +103,14 @@ body {
 .prose table tbody tr:hover { background-color: #FFF5F9; }
 .prose a { color: #EC4899; text-decoration: underline; }
 .prose a:hover { color: #DB2777; }
-.prose h1, .prose h2, .prose h3 { color: #1E293B; font-weight: 700; }
-.prose p { color: #1E293B; line-height: 1.75; }
+.prose h1 { color: #0F172A; font-weight: 800; font-size: 1.25rem; margin: 1.25rem 0 0.5rem; }
+.prose h2 { color: #0F172A; font-weight: 700; font-size: 1rem; margin: 1.25rem 0 0.5rem; border-bottom: 1px solid #FCE7F3; padding-bottom: 0.4rem; }
+.prose h3 { color: #EC4899; font-weight: 700; font-size: 0.9375rem; margin: 1rem 0 0.35rem; }
+.prose p { color: #1E293B; line-height: 1.75; margin: 0.4rem 0; }
 .prose strong { color: #0F172A; }
-.prose ul, .prose ol { color: #1E293B; }
-.prose li { margin: 0.25rem 0; }
+.prose ul, .prose ol { color: #1E293B; padding-left: 1.25rem; }
+.prose li { margin: 0.3rem 0; line-height: 1.6; }
+.prose hr { border-color: #FCE7F3; margin: 1.25rem 0; }
 
 /* ── Scrollbar ── */
 ::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -119,10 +135,20 @@ body {
 
 /* ── Animations ── */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
-.animate-fade-in { animation: fadeUp 0.4s ease-out forwards; }
+/* 'both' = apply 'from' state during delay (no flash), keep 'to' state after end */
+.animate-fade-in {
+  animation: fadeUp 0.45s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* staggered siblings */
+.stagger-1 { animation-delay: 0.06s; }
+.stagger-2 { animation-delay: 0.12s; }
+.stagger-3 { animation-delay: 0.18s; }
+.stagger-4 { animation-delay: 0.24s; }
+.stagger-5 { animation-delay: 0.30s; }
 
 @keyframes shimmer {
   0%   { background-position: -200% center; }
@@ -148,6 +174,92 @@ body {
 .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
 .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
 
+/* ── Float ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-7px); }
+}
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-float-slow { animation: float 6s ease-in-out infinite; }
+
+/* ── Background orb drift ── */
+@keyframes orb-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(24px, -18px) scale(1.06); }
+  66%       { transform: translate(-12px, 12px) scale(0.96); }
+}
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  pointer-events: none;
+  animation: orb-drift 10s ease-in-out infinite;
+}
+.orb-pink  { background: rgba(236,72,153,0.18); animation-delay: 0s; }
+.orb-blue  { background: rgba(147,197,253,0.15); animation-delay: -3s; }
+.orb-lilac { background: rgba(196,181,253,0.14); animation-delay: -6s; }
+
+/* ── 3D card lift ── */
+.lift-card {
+  transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.28s ease;
+  will-change: transform;
+}
+.lift-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(236,72,153,0.12), 0 6px 16px rgba(0,0,0,0.06);
+}
+
+/* ── 3D perspective tilt ── */
+.card-tilt {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.card-tilt:hover {
+  transform: perspective(900px) rotateX(-3deg) rotateY(1.5deg) translateY(-4px);
+  box-shadow: 0 24px 56px rgba(236,72,153,0.13), 0 8px 20px rgba(0,0,0,0.07);
+}
+
+/* ── 3D button with physical depth ── */
+.btn-amber {
+  background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
+  color: #FFFFFF;
+  box-shadow:
+    0 4px 0 #9d174d,
+    0 8px 24px rgba(236,72,153,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn-amber:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 #9d174d,
+    0 14px 32px rgba(236,72,153,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-amber:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 0 #9d174d,
+    0 4px 10px rgba(236,72,153,0.2),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+/* ── Pop-in for selected states ── */
+@keyframes pop-in {
+  0%   { transform: scale(0.9); opacity: 0; }
+  65%  { transform: scale(1.04); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-pop-in { animation: pop-in 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+
+/* ── Glow pulse on AI card ── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(236,72,153,0); }
+  50%       { box-shadow: 0 0 32px 6px rgba(236,72,153,0.12); }
+}
+.glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
+
 /* ── Step indicator ── */
 .step-badge {
   width: 2rem; height: 2rem;
@@ -158,4 +270,9 @@ body {
   font-size: 0.8rem;
   font-weight: 700;
   display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.step-badge:hover {
+  transform: scale(1.12) rotate(-4deg);
+  box-shadow: 0 4px 12px rgba(236,72,153,0.25);
 }
